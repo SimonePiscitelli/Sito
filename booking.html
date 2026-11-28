@@ -338,15 +338,16 @@
 
     <!-- APPS SCRIPT INTEGRATION (CON DEBUG E FILTRO DATA) -->
     <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwikg4GiN1U188TUL3sYn8keAcAYq56NhekS_KDug3HQjIB-mqp1xPH3vt3OkfQrNdv/exec";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2smYiNi6lYSs5d0DFSitg_N06ZHnWPa3f96SSFRLSiqGuiv7EQWrMNELbCSuSbc5mfA/exec";
 
         const form = document.getElementById('booking-form');
         const submitBtn = document.getElementById('submit-btn');
         const statusMsg = document.getElementById('status-message');
         const dateInput = document.getElementById('date');
 
-        // Imposta la data minima selezionabile (Oggi)
-        const today = new Date().toISOString().split('T')[0];
+        // Imposta la data minima selezionabile (Oggi, in ora locale)
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
         dateInput.setAttribute('min', today);
 
         form.addEventListener('submit', function(e) {
@@ -365,7 +366,6 @@
             submitBtn.disabled = true;
             submitBtn.innerText = "Sending Request...";
             statusMsg.className = "status-message";
-            statusMsg.style.display = "none";
 
             try {
                 // Recupero campi
@@ -396,8 +396,8 @@
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                     body: formData.toString()
                 })
-                .then(response => {
-                    console.log("4. Risposta ricevuta dal server (no-cors).");
+                .then(() => {
+                    console.log("4. Richiesta inviata al server (no-cors).");
                     submitBtn.disabled = false;
                     submitBtn.innerText = "Request Reservation";
                     statusMsg.className = "status-message success";
